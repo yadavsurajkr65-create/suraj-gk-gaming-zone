@@ -1,209 +1,382 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>महा GK क्विज़ गेम</title>
-<style>
-:root{--bg:#f4f1ff;--card:#fff;--tx:#1d1b2e;--mu:#6b6880;--pr:#5b3df5;--ok:#1b9e5a;--no:#d7263d;--bd:#ddd8f5}
-@media(prefers-color-scheme:dark){:root{--bg:#14121f;--card:#1f1c30;--tx:#f0eeff;--mu:#9d99b8;--pr:#8b74ff;--ok:#3ddc84;--no:#ff5c72;--bd:#35314f}}
-*{box-sizing:border-box}
-body{margin:0;font-family:system-ui,"Noto Sans Devanagari","Mangal",sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;display:flex;justify-content:center;padding:16px}
-.w{width:100%;max-width:560px}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:20px;margin-bottom:14px}
-h1{margin:0 0 6px;font-size:26px;text-align:center}
-.sub{text-align:center;color:var(--mu);margin:0 0 14px;font-size:14px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-.chip{padding:8px 14px;border-radius:99px;border:1px solid var(--bd);background:transparent;color:var(--tx);cursor:pointer;font-size:14px}
-.chip.on{background:var(--pr);color:#fff;border-color:var(--pr)}
-.btn{width:100%;padding:14px;border:0;border-radius:12px;background:var(--pr);color:#fff;font-size:17px;cursor:pointer}
-.btn.s{background:transparent;color:var(--tx);border:1px solid var(--bd);width:auto;padding:8px 14px;font-size:14px}
-.hud{display:flex;justify-content:space-between;font-size:15px;margin-bottom:10px;flex-wrap:wrap;gap:6px}
-.bar{height:8px;background:var(--bd);border-radius:9px;overflow:hidden;margin-bottom:14px}
-.bar i{display:block;height:100%;background:var(--pr);width:100%;transition:width .25s linear}
-.cat{font-size:12px;color:var(--pr);margin-bottom:6px}
-.q{font-size:20px;line-height:1.5;margin-bottom:14px}
-.opt{display:block;width:100%;text-align:left;padding:13px 14px;margin-bottom:9px;border-radius:12px;border:1px solid var(--bd);background:transparent;color:var(--tx);font-size:16px;cursor:pointer}
-.opt:hover:not(:disabled){border-color:var(--pr)}
-.opt.ok{background:var(--ok);color:#fff;border-color:var(--ok)}
-.opt.no{background:var(--no);color:#fff;border-color:var(--no)}
-.opt.hide{visibility:hidden}
-.row{display:flex;gap:8px;justify-content:space-between;align-items:center}
-.big{font-size:44px;text-align:center;margin:6px 0}
-.hidden{display:none}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <title>SURAAJ GK GAMING ZONE</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%236c5ce7'/%3E%3Cpath d='M18 42V22l14-8 14 8v20l-14 8z' fill='none' stroke='%23fff' stroke-width='5' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%23ffd166'/%3E%3C/svg%3E">
+  <style>
+    :root{--bg:#eef2ff;--surface:#fff;--surface2:#f7f8ff;--text:#17182b;--muted:#737790;--primary:#6857e8;--primary2:#8b7cf6;--accent:#ffb547;--ok:#18a66a;--bad:#dc4961;--border:#e3e6f2;--shadow:0 16px 45px rgba(45,42,90,.12)}
+    [data-theme="dark"]{--bg:#090c18;--surface:#13182a;--surface2:#191f35;--text:#f5f6ff;--muted:#aaaec8;--primary:#806ef2;--primary2:#9d91ff;--accent:#ffd166;--ok:#39d98a;--bad:#ff667d;--border:#29304a;--shadow:0 16px 45px rgba(0,0,0,.28)}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,"Noto Sans Devanagari",system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;transition:.25s}
+    button,input,textarea{font:inherit}
+    button{cursor:pointer}
+    .app{max-width:1180px;margin:auto;padding:18px}
+    .topbar{height:68px;display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:.4px}
+    .brand .mark{width:44px;height:44px;display:grid;place-items:center;border-radius:14px;color:#fff;background:linear-gradient(135deg,var(--primary),#4d36c3);box-shadow:0 8px 20px rgba(104,87,232,.28);font-size:20px}
+    .brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px;margin-top:2px}
+    .top-actions{display:flex;gap:8px}
+    .icon-btn,.nav-btn{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:12px;height:42px;padding:0 13px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.2s}
+    .icon-btn:hover,.nav-btn:hover{transform:translateY(-2px);border-color:var(--primary)}
+    .icon-btn{width:42px;padding:0}
+    .layout{display:grid;grid-template-columns:1fr 300px;gap:18px}
+    .hero{min-height:310px;border-radius:24px;padding:30px;position:relative;overflow:hidden;color:#fff;background:linear-gradient(135deg,#4d3ed1 0%,#745feb 55%,#a66df0 100%);box-shadow:var(--shadow)}
+    .hero:after{content:"";position:absolute;width:280px;height:280px;border:46px solid rgba(255,255,255,.08);border-radius:50%;right:-80px;bottom:-150px}
+    .hero h1{font-size:clamp(32px,6vw,54px);line-height:1.05;margin:18px 0 12px;max-width:650px}
+    .hero p{max-width:570px;color:#eae8ff;line-height:1.7;margin:0 0 24px}
+    .hero-stat{display:flex;gap:10px;flex-wrap:wrap}
+    .stat-pill{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:9px 12px;font-size:13px;backdrop-filter:blur(8px)}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+    .card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:18px;box-shadow:0 8px 24px rgba(35,38,75,.05)}
+    .card h3{margin:0 0 12px}
+    .card-head{display:flex;justify-content:space-between;align-items:center}
+    .side .card{margin-bottom:14px}
+    .level-row{display:flex;align-items:center;gap:12px}
+    .avatar{width:58px;height:58px;border-radius:18px;object-fit:cover;background:linear-gradient(135deg,var(--primary),var(--primary2));display:grid;place-items:center;color:#fff;font-size:24px;font-weight:800;overflow:hidden}
+    .avatar img{width:100%;height:100%;object-fit:cover}
+    .xpbar,.timerbar{height:8px;border-radius:99px;background:var(--border);overflow:hidden;margin-top:10px}
+    .xpbar i,.timerbar i{display:block;height:100%;background:linear-gradient(90deg,var(--primary),var(--accent));border-radius:99px;transition:.3s}
+    .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+    .metric{text-align:center;background:var(--surface2);border-radius:12px;padding:10px 5px}
+    .metric b{display:block;font-size:18px}
+    .metric span{font-size:11px;color:var(--muted)}
+    .chips{display:flex;gap:8px;flex-wrap:wrap}
+    .chip{border:1px solid var(--border);background:var(--surface2);color:var(--text);border-radius:99px;padding:8px 12px;font-size:13px;transition:.2s}
+    .chip.on{background:var(--primary);color:#fff;border-color:var(--primary);box-shadow:0 6px 16px rgba(104,87,232,.2)}
+    .primary-btn,.secondary-btn{border:0;border-radius:12px;padding:13px 18px;font-weight:800;transition:.2s}
+    .primary-btn{background:var(--primary);color:#fff;box-shadow:0 9px 22px rgba(104,87,232,.25)}
+    .secondary-btn{background:var(--surface2);color:var(--text);border:1px solid var(--border)}
+    .primary-btn:hover,.secondary-btn:hover{transform:translateY(-2px)}
+    .challenge{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .challenge strong{color:var(--accent)}
+    .leader-row{display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px solid var(--border)}
+    .leader-row:last-child{border:0}
+    .rank{width:28px;height:28px;border-radius:9px;background:var(--surface2);display:grid;place-items:center;font-weight:800;font-size:12px}
+    .leader-row:nth-child(1) .rank{background:#ffd166;color:#5b4600}
+    .leader-name{flex:1}
+    .badges{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+    .badge{aspect-ratio:1;text-align:center;border:1px solid var(--border);border-radius:13px;display:grid;place-items:center;background:var(--surface2);font-size:22px;filter:grayscale(1);opacity:.45}
+    .badge.unlocked{filter:none;opacity:1;background:linear-gradient(135deg,var(--surface),#fff6db)}
+    [data-theme="dark"] .badge.unlocked{background:linear-gradient(135deg,var(--surface),#3b3421)}
+    .screen{display:none}.screen.active{display:block}
+    .game-wrap{max-width:760px;margin:auto}
+    .game-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+    .game-card{background:var(--surface);border:1px solid var(--border);border-radius:22px;padding:24px;box-shadow:var(--shadow)}
+    .hud{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+    .hud div{background:var(--surface2);border-radius:12px;padding:10px;text-align:center;font-weight:800}
+    .hud small{display:block;color:var(--muted);font-size:10px;margin-bottom:3px}
+    .timerbar{margin-bottom:12px}
+    .question-meta{display:flex;justify-content:space-between;color:var(--primary);font-size:13px;margin-bottom:10px}
+    .question{font-size:clamp(20px,4vw,27px);line-height:1.45;margin:10px 0 18px}
+    .options{display:grid;gap:10px}
+    .option{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:14px;padding:14px 16px;text-align:left;display:flex;align-items:center;gap:12px;transition:.18s}
+    .option:hover:not(:disabled){border-color:var(--primary);transform:translateX(3px)}
+    .option.correct{background:var(--ok);color:#fff;border-color:var(--ok)}
+    .option.wrong{background:var(--bad);color:#fff;border-color:var(--bad)}
+    .option.hidden-option{visibility:hidden}
+    .letter{width:32px;height:32px;border-radius:9px;background:var(--surface2);display:grid;place-items:center;font-weight:900;color:var(--muted);flex:none}
+    .option.correct .letter,.option.wrong .letter{background:rgba(255,255,255,.18);color:#fff}
+    .explanation{display:none;margin-top:12px;border-left:4px solid var(--primary);background:var(--surface2);border-radius:8px;padding:12px 14px;color:var(--muted);line-height:1.5}
+    .game-actions{display:flex;gap:8px;margin-top:14px}
+    .game-actions button{flex:1}
+    .result{max-width:620px;margin:auto;text-align:center}
+    .result-ring{width:150px;height:150px;margin:16px auto;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--primary) var(--pct),var(--border) 0);position:relative}
+    .result-ring:before{content:"";position:absolute;inset:12px;border-radius:50%;background:var(--surface)}
+    .result-ring div{position:relative}
+    .result-ring b{font-size:34px;display:block}
+    .result-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+    .modal-backdrop{position:fixed;inset:0;background:rgba(4,7,18,.72);z-index:20;display:none;align-items:center;justify-content:center;padding:18px}
+    .modal-backdrop.open{display:flex}
+    .modal{width:min(520px,100%);max-height:82vh;overflow:auto;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:22px;box-shadow:var(--shadow)}
+    .modal h2{margin-top:0}
+    .modal input,.modal textarea,.modal select{width:100%;border:1px solid var(--border);background:var(--surface2);color:var(--text);border-radius:11px;padding:12px;margin:7px 0 12px}
+    .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,90px);background:#17182b;color:#fff;padding:12px 18px;border-radius:12px;z-index:30;transition:.3s}
+    .toast.show{transform:translate(-50%,0)}
+    @media(max-width:850px){.layout{grid-template-columns:1fr}.side{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.side .card{margin:0}.hero{min-height:280px}.brand-name{font-size:14px}}
+    @media(max-width:560px){.app{padding:10px}.topbar{height:58px}.brand small{display:none}.brand-name{max-width:150px}.top-actions .nav-btn span{display:none}.layout{gap:10px}.hero{padding:22px;min-height:260px;border-radius:18px}.grid,.side{grid-template-columns:1fr}.card{padding:15px}.hud{grid-template-columns:repeat(3,1fr)}.game-card{padding:16px}.game-actions{flex-wrap:wrap}.badges{grid-template-columns:repeat(4,1fr)}.result-metrics{grid-template-columns:repeat(3,1fr)}}
+  </style>
 </head>
 <body>
-<div class="w">
- <div id="home" class="card">
-  <h1>🧠 महा GK क्विज़</h1>
-  <p class="sub">असीमित प्रश्न • सभी विषय • हिंदी में</p>
-  <div>विषय चुनें:</div>
-  <div class="chips" id="chips"></div>
-  <p class="sub" id="best"></p>
-  <button class="btn" onclick="start()">खेल शुरू करें ▶</button>
-  <p class="sub" style="margin-top:12px">3 जीवन ❤️ • हर प्रश्न 20 सेकंड • 50:50 लाइफलाइन 1 बार</p>
- </div>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="mark">SG</div>
+      <div class="brand-name">SURAAJ GK GAMING ZONE<small>PLAY • LEARN • RISE</small></div>
+    </div>
+    <div class="top-actions">
+      <button class="nav-btn" onclick="openModal('profileModal')" title="Profile">👤 <span id="navName">Player</span></button>
+      <button class="icon-btn" id="themeBtn" title="Theme">🌙</button>
+      <button class="icon-btn" id="soundBtn" title="Sound">🔊</button>
+    </div>
+  </header>
 
- <div id="game" class="hidden">
-  <div class="card">
-   <div class="hud"><span id="sc">स्कोर: 0</span><span id="lv">❤️❤️❤️</span><span id="st">🔥 0</span></div>
-   <div class="bar"><i id="tb"></i></div>
-   <div class="cat" id="cat"></div>
-   <div class="q" id="q"></div>
-   <div id="opts"></div>
-   <div class="row"><button class="btn s" id="ff" onclick="fifty()">✂️ 50:50</button><button class="btn s" onclick="end()">खेल खत्म</button></div>
-  </div>
- </div>
+  <main id="homeScreen" class="screen active">
+    <div class="layout">
+      <section>
+        <div class="hero">
+          <div class="stat-pill">🏆 GK CHAMPIONSHIP</div>
+          <h1 id="heroTitle">ज्ञान ही जीत की शुरुआत है</h1>
+          <p id="heroText">Hindi और English में हर दिन नए challenge खेलें, XP और coins कमाएँ और leaderboard में अपनी रैंक बढ़ाएँ।</p>
+          <div class="hero-stat">
+            <div class="stat-pill">🔥 <b id="dailyStreak">0</b> दिन streak</div>
+            <div class="stat-pill">⚡ <b id="heroXp">0</b> XP</div>
+            <div class="stat-pill">🪙 <b id="heroCoins">0</b> coins</div>
+          </div>
+        </div>
+        <div class="grid">
+          <div class="card">
+            <div class="card-head"><h3 id="modeTitle">Quiz Mode</h3><span id="langLabel">🇮🇳 हिंदी</span></div>
+            <div class="chips" id="modeChips">
+              <button class="chip on" data-mode="easy">Easy / आसान</button>
+              <button class="chip" data-mode="medium">Medium / मध्यम</button>
+              <button class="chip" data-mode="hard">Hard / कठिन</button>
+            </div>
+            <div style="margin-top:14px" class="chips" id="categoryChips"></div>
+            <div style="display:flex;gap:8px;margin-top:16px">
+              <button class="primary-btn" style="flex:1" id="startBtn" onclick="startGame(false)">खेल शुरू करें ▶</button>
+              <button class="secondary-btn" onclick="toggleLang()" title="Language">H/अ</button>
+            </div>
+          </div>
+          <div class="card">
+            <h3 id="challengeTitle">आज का चैलेंज</h3>
+            <div class="challenge">
+              <div><strong id="challengeReward">+50 XP • +25 🪙</strong><p id="challengeText" style="color:var(--muted);margin:6px 0">10 प्रश्नों में 7 सही उत्तर दें</p></div>
+              <button class="secondary-btn" id="challengeBtn" onclick="startGame(true)">Play</button>
+            </div>
+          </div>
+          <div class="card">
+            <h3 id="leaderTitle">लीडरबोर्ड</h3>
+            <div id="leaderboard"></div>
+          </div>
+          <div class="card">
+            <h3 id="badgeTitle">उपलब्धियाँ</h3>
+            <div class="badges" id="badges"></div>
+          </div>
+        </div>
+      </section>
+      <aside class="side">
+        <div class="card">
+          <div class="level-row"><div class="avatar" id="avatar">P</div><div style="flex:1"><b id="profileName">Player</b><div style="color:var(--muted);font-size:12px" id="levelText">Level 1 • Beginner</div></div></div>
+          <div class="xpbar"><i id="xpBar"></i></div>
+          <div class="metrics"><div class="metric"><b id="xpMetric">0</b><span>XP</span></div><div class="metric"><b id="coinMetric">0</b><span>Coins</span></div><div class="metric"><b id="gameMetric">0</b><span>Games</span></div></div>
+        </div>
+        <div class="card">
+          <h3 id="dailyTitle">Daily Rewards</h3>
+          <div id="dailyRewards"></div>
+        </div>
+        <div class="card">
+          <h3>Help & Rules</h3>
+          <button class="secondary-btn" style="width:100%;margin-bottom:8px" onclick="openModal('rulesModal')">📖 Game Rules</button>
+          <button class="secondary-btn" style="width:100%;margin-bottom:8px" onclick="openModal('feedbackModal')">✍️ Feedback</button>
+          <button class="secondary-btn" style="width:100%" onclick="openModal('contactModal')">📩 Contact</button>
+        </div>
+      </aside>
+    </div>
+  </main>
 
- <div id="over" class="card hidden">
-  <h1>खेल समाप्त!</h1>
-  <div class="big" id="fin">0</div>
-  <p class="sub" id="det"></p>
-  <button class="btn" onclick="start()">फिर से खेलें 🔁</button>
-  <button class="btn s" style="margin-top:10px;width:100%" onclick="home()">मुख्य पृष्ठ</button>
- </div>
+  <main id="gameScreen" class="screen">
+    <div class="game-wrap">
+      <div class="game-top"><button class="secondary-btn" onclick="quitGame()">← <span id="exitText">Exit</span></button><b>SURAAJ GK GAMING ZONE</b></div>
+      <div class="game-card">
+        <div class="hud">
+          <div><small id="scoreLabel">Score</small><span id="score">0</span></div>
+          <div><small id="lifeLabel">Lives</small><span id="lives">❤️ ❤️ ❤️</span></div>
+          <div><small id="coinLabel">Coins</small><span id="gameCoins">0</span></div>
+        </div>
+        <div class="timerbar"><i id="timerBar"></i></div>
+        <div class="question-meta"><span id="questionCategory">General</span><span id="questionCount">1 / 10</span></div>
+        <div class="question" id="questionText"></div>
+        <div class="options" id="options"></div>
+        <div class="explanation" id="explanation"></div>
+        <div class="game-actions">
+          <button class="secondary-btn" id="fiftyBtn" onclick="useFifty()">✂️ 50:50</button>
+          <button class="secondary-btn" id="nextBtn" onclick="nextQuestion()" style="display:none">Next →</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <main id="resultScreen" class="screen">
+    <div class="game-wrap">
+      <div class="card result">
+        <h1 id="resultTitle">Challenge Complete!</h1>
+        <div class="result-ring" id="resultRing" style="--pct:0%"><div><b id="percent">0%</b><span id="accuracyLabel">Accuracy</span></div></div>
+        <div class="result-metrics">
+          <div class="metric"><b id="resultCorrect">0</b><span id="correctLabel">Correct</span></div>
+          <div class="metric"><b id="resultWrong">0</b><span id="wrongLabel">Wrong</span></div>
+          <div class="metric"><b id="resultScore">0</b><span id="scoreResultLabel">Score</span></div>
+        </div>
+        <div style="display:flex;gap:8px"><button class="primary-btn" style="flex:1" onclick="startGame(false)" id="againBtn">Play Again</button><button class="secondary-btn" style="flex:1" onclick="shareResult()" id="shareBtn">Share</button></div>
+        <button class="secondary-btn" style="width:100%;margin-top:8px" onclick="showScreen('home')" id="homeBtn">Main Menu</button>
+      </div>
+    </div>
+  </main>
 </div>
 
+<div class="modal-backdrop" id="profileModal"><div class="modal"><h2>Player Profile</h2><label>Player name</label><input id="playerNameInput" maxlength="30" placeholder="Your name"><label>Profile photo</label><input type="file" id="photoInput" accept="image/*"><button class="primary-btn" style="width:100%" onclick="saveProfile()">Save Profile</button><button class="secondary-btn" style="width:100%;margin-top:8px" onclick="closeModals()">Close</button></div></div>
+<div class="modal-backdrop" id="rulesModal"><div class="modal"><h2>Game Rules</h2><p>• हर प्रश्न के लिए 20 सेकंड हैं।<br>• 3 गलत या timeout के बाद lives खत्म होती हैं।<br>• सही उत्तर से XP और coins मिलते हैं।<br>• 50:50 एक बार प्रति खेल उपलब्ध है।<br>• रोज़ खेलें और daily streak बढ़ाएँ।</p><button class="secondary-btn" style="width:100%" onclick="closeModals()">Close</button></div></div>
+<div class="modal-backdrop" id="feedbackModal"><div class="modal"><h2>Feedback</h2><textarea id="feedbackText" rows="5" placeholder="अपना feedback लिखें"></textarea><button class="primary-btn" style="width:100%" onclick="saveFeedback()">Submit</button><button class="secondary-btn" style="width:100%;margin-top:8px" onclick="closeModals()">Close</button></div></div>
+<div class="modal-backdrop" id="contactModal"><div class="modal"><h2>Contact</h2><p>Site owner: <b>SURAAJ GK GAMING ZONE</b></p><p>Website feedback के लिए नीचे अपना नाम और message भेजें।</p><input id="contactName" placeholder="Name"><textarea id="contactMessage" rows="4" placeholder="Message"></textarea><button class="primary-btn" style="width:100%" onclick="saveContact()">Send</button><button class="secondary-btn" style="width:100%;margin-top:8px" onclick="closeModals()">Close</button></div></div>
+<div class="toast" id="toast"></div>
+
 <script>
-// ---------- डेटा ----------
-const CATS=["सामान्य ज्ञान","इतिहास","भूगोल","विज्ञान","राजनीति","हिंदी","कंप्यूटर","खेल","गणित","राजधानियाँ"];
-// [विषय, प्रश्न, सही उत्तर, [गलत उत्तर x3]]
-const BANK=[
-["सामान्य ज्ञान","भारत का राष्ट्रीय पशु कौन सा है?","बाघ",["शेर","हाथी","तेंदुआ"]],
-["सामान्य ज्ञान","भारत का राष्ट्रीय पक्षी कौन सा है?","मोर",["तोता","हंस","कबूतर"]],
-["सामान्य ज्ञान","ताजमहल किस शहर में स्थित है?","आगरा",["दिल्ली","जयपुर","लखनऊ"]],
-["सामान्य ज्ञान","भारत की मुद्रा का नाम क्या है?","रुपया",["डॉलर","टका","दीनार"]],
-["सामान्य ज्ञान","भारत का राष्ट्रीय फूल कौन सा है?","कमल",["गुलाब","गेंदा","चमेली"]],
-["इतिहास","भारत को आज़ादी किस वर्ष मिली?","1947",["1942","1950","1935"]],
-["इतिहास","पानीपत की पहली लड़ाई कब हुई?","1526",["1556","1761","1192"]],
-["इतिहास","भारत के प्रथम प्रधानमंत्री कौन थे?","जवाहरलाल नेहरू",["सरदार पटेल","महात्मा गांधी","राजेंद्र प्रसाद"]],
-["इतिहास","मुगल वंश की स्थापना किसने की?","बाबर",["अकबर","हुमायूँ","शेरशाह सूरी"]],
-["इतिहास","'भारत छोड़ो आंदोलन' कब शुरू हुआ?","1942",["1930","1920","1947"]],
-["इतिहास","किस युद्ध के बाद अशोक ने बौद्ध धर्म अपनाया?","कलिंग युद्ध",["पानीपत युद्ध","हल्दीघाटी युद्ध","तराइन युद्ध"]],
-["भूगोल","विश्व का सबसे बड़ा महासागर कौन सा है?","प्रशांत महासागर",["अटलांटिक महासागर","हिंद महासागर","आर्कटिक महासागर"]],
-["भूगोल","विश्व की सबसे ऊँची पर्वत चोटी कौन सी है?","माउंट एवरेस्ट",["K2","कंचनजंगा","नंदा देवी"]],
-["भूगोल","क्षेत्रफल में भारत का सबसे बड़ा राज्य कौन सा है?","राजस्थान",["मध्य प्रदेश","महाराष्ट्र","उत्तर प्रदेश"]],
-["भूगोल","थार मरुस्थल मुख्यतः किस राज्य में है?","राजस्थान",["गुजरात","पंजाब","हरियाणा"]],
-["भूगोल","सबसे छोटा महाद्वीप कौन सा है?","ऑस्ट्रेलिया",["यूरोप","अंटार्कटिका","एशिया"]],
-["भूगोल","गंगा नदी अंत में कहाँ गिरती है?","बंगाल की खाड़ी",["अरब सागर","हिंद महासागर","लाल सागर"]],
-["विज्ञान","पानी का रासायनिक सूत्र क्या है?","H₂O",["CO₂","O₂","NaCl"]],
-["विज्ञान","वयस्क मानव शरीर में कुल कितनी हड्डियाँ होती हैं?","206",["186","306","256"]],
-["विज्ञान","पौधे प्रकाश संश्लेषण में कौन सी गैस लेते हैं?","कार्बन डाइऑक्साइड",["ऑक्सीजन","नाइट्रोजन","हाइड्रोजन"]],
-["विज्ञान","विटामिन C की कमी से कौन सा रोग होता है?","स्कर्वी",["रिकेट्स","रतौंधी","बेरीबेरी"]],
-["विज्ञान","बल का SI मात्रक क्या है?","न्यूटन",["जूल","वाट","पास्कल"]],
-["विज्ञान","सूर्य के सबसे निकट का ग्रह कौन सा है?","बुध",["शुक्र","पृथ्वी","मंगल"]],
-["विज्ञान","सौरमंडल का सबसे बड़ा ग्रह कौन सा है?","बृहस्पति",["शनि","अरुण","नेपच्यून"]],
-["राजनीति","भारत का संविधान कब लागू हुआ?","26 जनवरी 1950",["15 अगस्त 1947","26 नवंबर 1949","2 अक्टूबर 1950"]],
-["राजनीति","संविधान की प्रारूप समिति के अध्यक्ष कौन थे?","डॉ. बी. आर. अंबेडकर",["जवाहरलाल नेहरू","सरदार पटेल","डॉ. राजेंद्र प्रसाद"]],
-["राजनीति","भारत के राष्ट्रपति का कार्यकाल कितने वर्ष का होता है?","5 वर्ष",["4 वर्ष","6 वर्ष","7 वर्ष"]],
-["राजनीति","भारतीय संविधान में कितने मूल अधिकार हैं?","6",["5","7","8"]],
-["हिंदी","'सूर्य' का पर्यायवाची शब्द कौन सा है?","दिनकर",["निशा","सागर","चंद्र"]],
-["हिंदी","'अंधकार' का विलोम शब्द क्या है?","प्रकाश",["रात","तम","छाया"]],
-["हिंदी","'कमल' का पर्यायवाची कौन सा है?","पंकज",["मयूर","तरु","नीर"]],
-["हिंदी","हिंदी भाषा की लिपि कौन सी है?","देवनागरी",["रोमन","गुरुमुखी","ब्राह्मी"]],
-["हिंदी","हिंदी दिवस कब मनाया जाता है?","14 सितंबर",["14 अगस्त","10 जनवरी","26 जनवरी"]],
-["कंप्यूटर","CPU का पूरा नाम क्या है?","सेंट्रल प्रोसेसिंग यूनिट",["सेंट्रल प्रिंटिंग यूनिट","कंप्यूटर पर्सनल यूनिट","सेंट्रल प्रोग्राम यूनिट"]],
-["कंप्यूटर","1 बाइट में कितने बिट होते हैं?","8",["4","16","10"]],
-["कंप्यूटर","WWW का पूरा नाम क्या है?","वर्ल्ड वाइड वेब",["वर्ल्ड वाइड वर्क","वेब वाइड वर्ल्ड","वर्ल्ड वेब वायर"]],
-["कंप्यूटर","RAM किस प्रकार की मेमोरी है?","अस्थायी मेमोरी",["स्थायी मेमोरी","केवल पढ़ने योग्य","बाहरी मेमोरी"]],
-["खेल","क्रिकेट टीम में मैदान पर कितने खिलाड़ी खेलते हैं?","11",["9","10","12"]],
-["खेल","ओलंपिक खेल कितने वर्षों में होते हैं?","4 वर्ष",["2 वर्ष","3 वर्ष","5 वर्ष"]],
-["खेल","शतरंज की बिसात में कुल कितने खाने होते हैं?","64",["32","81","100"]],
-["खेल","'क्रिकेट का भगवान' किसे कहा जाता है?","सचिन तेंदुलकर",["विराट कोहली","एम. एस. धोनी","कपिल देव"]]
-];
-const CAP=[["भारत","नई दिल्ली"],["जापान","टोक्यो"],["फ्रांस","पेरिस"],["जर्मनी","बर्लिन"],["इटली","रोम"],["चीन","बीजिंग"],["रूस","मॉस्को"],["ब्रिटेन","लंदन"],["अमेरिका","वॉशिंगटन डी.सी."],["कनाडा","ओटावा"],["ऑस्ट्रेलिया","कैनबरा"],["नेपाल","काठमांडू"],["पाकिस्तान","इस्लामाबाद"],["बांग्लादेश","ढाका"],["श्रीलंका","कोलंबो"],["मिस्र","काहिरा"],["ब्राज़ील","ब्रासीलिया"],["स्पेन","मैड्रिड"],["तुर्की","अंकारा"],["दक्षिण कोरिया","सियोल"],["थाईलैंड","बैंकॉक"],["अफ़ग़ानिस्तान","काबुल"],["भूटान","थिम्पू"],["म्यांमार","नेपीडॉ"]];
-const ST=[["झारखंड","रांची"],["बिहार","पटना"],["उत्तर प्रदेश","लखनऊ"],["राजस्थान","जयपुर"],["महाराष्ट्र","मुंबई"],["गुजरात","गांधीनगर"],["पंजाब","चंडीगढ़"],["पश्चिम बंगाल","कोलकाता"],["ओडिशा","भुवनेश्वर"],["मध्य प्रदेश","भोपाल"],["छत्तीसगढ़","रायपुर"],["तमिलनाडु","चेन्नई"],["कर्नाटक","बेंगलुरु"],["केरल","तिरुवनंतपुरम"],["असम","दिसपुर"],["उत्तराखंड","देहरादून"],["हरियाणा","चंडीगढ़"],["तेलंगाना","हैदराबाद"],["आंध्र प्रदेश","अमरावती"],["हिमाचल प्रदेश","शिमला"]];
-const EL=[["हाइड्रोजन","H"],["ऑक्सीजन","O"],["सोना","Au"],["चाँदी","Ag"],["लोहा","Fe"],["सोडियम","Na"],["पोटैशियम","K"],["कार्बन","C"],["नाइट्रोजन","N"],["कैल्शियम","Ca"],["हीलियम","He"],["तांबा","Cu"]];
-
-// ---------- सहायक ----------
-const R=n=>Math.floor(Math.random()*n), ri=(a,b)=>a+R(b-a+1);
-const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=R(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
-function pairQ(cat,arr,fmt,rev){
-  const p=arr[R(arr.length)],i=rev?1:0,o=rev?0:1;
-  const w=shuf(arr.filter(x=>x[o]!==p[o])).slice(0,3).map(x=>x[o]);
-  return [cat,fmt(p[i]),p[o],w];
-}
-function numQ(q,a){
-  const s=new Set();let t=0;
-  while(s.size<3&&t++<50){const d=ri(1,10)*(R(2)?1:-1)*(Math.abs(a)>50?ri(1,3):1);const v=a+d;if(v!==a&&v>=0)s.add(v)}
-  let x=1;while(s.size<3)s.add(a+x++);
-  return ["गणित",q,String(a),[...s].map(String)];
-}
-const GEN=[
- ()=>{const a=ri(10,99),b=ri(10,99);return numQ(`${a} + ${b} = ?`,a+b)},
- ()=>{const a=ri(50,150),b=ri(10,49);return numQ(`${a} − ${b} = ?`,a-b)},
- ()=>{const a=ri(2,19),b=ri(2,19);return numQ(`${a} × ${b} = ?`,a*b)},
- ()=>{const b=ri(2,15),c=ri(2,15);return numQ(`${b*c} ÷ ${b} = ?`,c)},
- ()=>{const p=[10,20,25,50][R(4)],n=ri(2,20)*20;return numQ(`${n} का ${p}% कितना होता है?`,n*p/100)},
- ()=>{const a=ri(2,30);return numQ(`${a} का वर्ग कितना है?`,a*a)},
- ()=>{const a=ri(2,12);return numQ(`${a*a*a} का घनमूल क्या है?`,a)},
- ()=>{const s=ri(2,9),d=ri(2,9),n=s+d*4;return numQ(`श्रेणी: ${s}, ${s+d}, ${s+2*d}, ${s+3*d}, ? — अगली संख्या क्या होगी?`,n)},
- ()=>pairQ("राजधानियाँ",CAP,x=>`${x} की राजधानी क्या है?`),
- ()=>pairQ("राजधानियाँ",CAP,x=>`${x} किस देश की राजधानी है?`,1),
- ()=>pairQ("राजधानियाँ",ST,x=>`${x} राज्य की राजधानी क्या है?`),
- ()=>pairQ("विज्ञान",EL,x=>`${x} का रासायनिक प्रतीक क्या है?`)
-];
-const staticQ=c=>{const l=c==="सभी"?BANK:BANK.filter(x=>x[0]===c);return l[R(l.length)]};
-const seen=new Set();
-function nextQ(c){
-  for(let t=0;t<40;t++){
-    let q;
-    if(c==="सभी") q=R(3)?GEN[R(GEN.length)]():staticQ(c);
-    else if(c==="गणित") q=GEN[R(8)]();
-    else if(c==="राजधानियाँ") q=GEN[8+R(3)]();
-    else if(c==="विज्ञान"&&R(5)===0) q=GEN[11]();
-    else q=staticQ(c);
-    if(!q)continue;
-    if(!seen.has(q[1])){seen.add(q[1]);return q}
-  }
-  seen.clear();return nextQ(c);
-}
-
-// ---------- खेल ----------
-let cat="सभी",S,timer,cur,locked;
 const $=id=>document.getElementById(id);
-const show=id=>["home","game","over"].forEach(x=>$(x).classList.toggle("hidden",x!==id));
-function renderChips(){
-  $("chips").innerHTML=["सभी",...CATS].map(c=>`<button class="chip ${c===cat?'on':''}" onclick="cat='${c}';renderChips()">${c}</button>`).join("");
-  let b=0;try{b=+localStorage.getItem("gkbest")||0}catch(e){}
-  $("best")&&($("best").textContent=b?`🏆 सर्वश्रेष्ठ स्कोर: ${b}`:"");
+const questions=[
+  {cat:"General",diff:"easy",hi:"भारत का राष्ट्रीय पशु कौन सा है?",en:"What is the national animal of India?",options:hi=>hi?["बाघ","शेर","हाथी","तेंदुआ"]:["Tiger","Lion","Elephant","Leopard"],ans:0,ex:hi=>hi?"बाघ भारत का राष्ट्रीय पशु है।":"The tiger is the national animal of India."},
+  {cat:"General",diff:"easy",hi:"भारत का राष्ट्रीय पक्षी कौन सा है?",en:"What is the national bird of India?",options:hi=>hi?["मोर","तोता","हंस","कबूतर"]:["Peacock","Parrot","Swan","Pigeon"],ans:0,ex:hi=>hi?"मोर भारत का राष्ट्रीय पक्षी है।":"The peacock is India's national bird."},
+  {cat:"General",diff:"easy",hi:"ताजमहल किस शहर में है?",en:"In which city is the Taj Mahal?",options:hi=>hi?["आगरा","दिल्ली","जयपुर","लखनऊ"]:["Agra","Delhi","Jaipur","Lucknow"],ans:0,ex:hi=>hi?"ताजमहल उत्तर प्रदेश के आगरा में है।":"The Taj Mahal is in Agra, Uttar Pradesh."},
+  {cat:"History",diff:"easy",hi:"भारत को स्वतंत्रता किस वर्ष मिली?",en:"In which year did India gain independence?",options:hi=>hi?["1947","1950","1942","1935"]:["1947","1950","1942","1935"],ans:0,ex:hi=>hi?"भारत को 15 अगस्त 1947 को स्वतंत्रता मिली।":"India gained independence on 15 August 1947."},
+  {cat:"History",diff:"medium",hi:"पानीपत की पहली लड़ाई कब हुई?",en:"When was the First Battle of Panipat fought?",options:()=>["1526","1556","1761","1596"],ans:0,ex:hi=>hi?"पहली पानीपत की लड़ाई 1526 में हुई थी।":"The First Battle of Panipat was fought in 1526."},
+  {cat:"History",diff:"medium",hi:"कलिंग युद्ध के बाद अशोक ने क्या अपनाया?",en:"What did Ashoka adopt after the Kalinga War?",options:hi=>hi?["बौद्ध धर्म","जैन धर्म","सिख धर्म","इस्लाम"]:["Buddhism","Jainism","Sikhism","Islam"],ans:0,ex:hi=>hi?"कलिंग युद्ध के बाद अशोक बौद्ध धर्म से प्रभावित हुए।":"Ashoka was deeply influenced by Buddhism after the Kalinga War."},
+  {cat:"Geography",diff:"easy",hi:"विश्व का सबसे बड़ा महासागर कौन सा है?",en:"Which is the largest ocean in the world?",options:hi=>hi?["प्रशांत महासागर","अटलांटिक महासागर","हिंद महासागर","आर्कटिक महासागर"]:["Pacific Ocean","Atlantic Ocean","Indian Ocean","Arctic Ocean"],ans:0,ex:hi=>hi?"प्रशांत महासागर दुनिया का सबसे बड़ा महासागर है।":"The Pacific Ocean is the world's largest ocean."},
+  {cat:"Geography",diff:"easy",hi:"विश्व की सबसे ऊँची पर्वत चोटी कौन सी है?",en:"What is the world's highest mountain peak?",options:()=>["Mount Everest","K2","Kangchenjunga","Nanda Devi"],ans:0,ex:hi=>hi?"माउंट एवरेस्ट की ऊँचाई लगभग 8848 मीटर है।":"Mount Everest is about 8,848 metres high."},
+  {cat:"Geography",diff:"medium",hi:"भारत का सबसे बड़ा राज्य क्षेत्रफल में कौन सा है?",en:"Which is India's largest state by area?",options:hi=>hi?["राजस्थान","मध्य प्रदेश","महाराष्ट्र","उत्तर प्रदेश"]:["Rajasthan","Madhya Pradesh","Maharashtra","Uttar Pradesh"],ans:0,ex:hi=>hi?"राजस्थान क्षेत्रफल के अनुसार भारत का सबसे बड़ा राज्य है।":"Rajasthan is India's largest state by area."},
+  {cat:"Science",diff:"easy",hi:"पानी का रासायनिक सूत्र क्या है?",en:"What is the chemical formula of water?",options:()=>["H₂O","CO₂","O₂","NaCl"],ans:0,ex:hi=>hi?"पानी में दो हाइड्रोजन और एक ऑक्सीजन परमाणु होते हैं।":"Water contains two hydrogen atoms and one oxygen atom."},
+  {cat:"Science",diff:"medium",hi:"वयस्क मानव शरीर में कितनी हड्डियाँ होती हैं?",en:"How many bones are in an adult human body?",options:()=>["206","208","186","256"],ans:0,ex:hi=>hi?"वयस्क मानव शरीर में सामान्यतः 206 हड्डियाँ होती हैं।":"A typical adult human body has 206 bones."},
+  {cat:"Science",diff:"medium",hi:"सौरमंडल का सबसे बड़ा ग्रह कौन सा है?",en:"What is the largest planet in our solar system?",options:hi=>hi?["बृहस्पति","शनि","पृथ्वी","अरुण"]:["Jupiter","Saturn","Earth","Uranus"],ans:0,ex:hi=>hi?"बृहस्पति सौरमंडल का सबसे बड़ा ग्रह है।":"Jupiter is the largest planet in our solar system."},
+  {cat:"Science",diff:"hard",hi:"किस तत्व का रासायनिक प्रतीक Au है?",en:"Which element has the chemical symbol Au?",options:hi=>hi?["सोना","चाँदी","ताँबा","अल्यूमिनियम"]:["Gold","Silver","Copper","Aluminium"],ans:0,ex:hi=>hi?"Au सोने का लैटिन नाम Aurum से आया प्रतीक है।":"Au is the symbol for gold, derived from Latin Aurum."},
+  {cat:"Politics",diff:"medium",hi:"भारतीय संविधान कब लागू हुआ?",en:"When was the Constitution of India enacted?",options:()=>["26 January 1950","15 August 1947","26 November 1949","2 October 1950"],ans:0,ex:hi=>hi?"भारतीय संविधान 26 जनवरी 1950 को लागू हुआ।":"The Constitution came into force on 26 January 1950."},
+  {cat:"Politics",diff:"medium",hi:"संविधान सभा के अध्यक्ष कौन थे?",en:"Who was the President of the Constituent Assembly?",options:hi=>hi?["डॉ. राजेंद्र प्रसाद","डॉ. अंबेडकर","नेहरू","पटेल"]:["Dr. Rajendra Prasad","Dr. Ambedkar","Nehru","Patel"],ans:0,ex:hi=>hi?"डॉ. राजेंद्र प्रसाद संविधान सभा के अध्यक्ष थे।":"Dr. Rajendra Prasad was President of the Constituent Assembly."},
+  {cat:"Hindi",diff:"easy",hi:"'सूर्य' का पर्यायवाची क्या है?",en:"Which is a synonym of 'Surya' (Sun)?",options:hi=>hi?["दिनकर","निशा","सागर","चंद्र"]:["Dinkar","Night","Ocean","Moon"],ans:0,ex:hi=>hi?"दिनकर सूर्य का पर्यायवाची शब्द है।":"Dinkar is a Hindi synonym for the sun."},
+  {cat:"Hindi",diff:"easy",hi:"हिंदी भाषा की लिपि कौन सी है?",en:"Which script is used for Hindi?",options:hi=>hi?["देवनागरी","रोमन","गुरुमुखी","ब्राह्मी"]:["Devanagari","Roman","Gurmukhi","Brahmi"],ans:0,ex:hi=>hi?"हिंदी लिखने के लिए देवनागरी लिपि का उपयोग होता है।":"Hindi is written in the Devanagari script."},
+  {cat:"Computer",diff:"easy",hi:"CPU का पूरा नाम क्या है?",en:"What does CPU stand for?",options:()=>["Central Processing Unit","Central Print Unit","Computer Personal Unit","Central Program Unit"],ans:0,ex:hi=>hi?"CPU का अर्थ Central Processing Unit है।":"CPU stands for Central Processing Unit."},
+  {cat:"Computer",diff:"medium",hi:"1 Byte में कितने bits होते हैं?",en:"How many bits are in 1 byte?",options:()=>["8","4","16","10"],ans:0,ex:hi=>hi?"एक byte में 8 bits होती हैं।":"One byte consists of 8 bits."},
+  {cat:"Computer",diff:"hard",hi:"RAM किस प्रकार की memory है?",en:"What type of memory is RAM?",options:hi=>hi?["अस्थायी","स्थायी","केवल पढ़ने योग्य","बाहरी"]:["Volatile / temporary","Permanent","Read-only","External"],ans:0,ex:hi=>hi?"RAM अस्थायी और volatile memory है।":"RAM is volatile, temporary memory."},
+  {cat:"Sports",diff:"easy",hi:"क्रिकेट टीम में मैदान पर कितने खिलाड़ी होते हैं?",en:"How many cricket players are on the field for one team?",options:()=>["11","9","10","12"],ans:0,ex:hi=>hi?"क्रिकेट में एक टीम के 11 खिलाड़ी मैदान पर होते हैं।":"A cricket team fields 11 players."},
+  {cat:"Sports",diff:"medium",hi:"ओलंपिक खेल कितने वर्षों में होते हैं?",en:"How often are the Olympic Games held?",options:hi=>hi?["4 वर्ष","2 वर्ष","3 वर्ष","5 वर्ष"]:["Every 4 years","Every 2 years","Every 3 years","Every 5 years"],ans:0,ex:hi=>hi?"ग्रीष्म और शीतकालीन ओलंपिक अपने चक्र में हर 4 वर्ष में होते हैं।":"The Olympic Games are held every four years."},
+  {cat:"Sports",diff:"medium",hi:"शतरंज की बिसात में कितने खाने होते हैं?",en:"How many squares are on a chessboard?",options:()=>["64","32","81","100"],ans:0,ex:hi=>hi?"शतरंज की बिसात में 8 × 8 = 64 खाने होते हैं।":"A chessboard has 8 × 8 = 64 squares."},
+  {cat:"Math",diff:"easy",hi:"16 का वर्ग कितना होगा?",en:"What is the square of 16?",options:()=>["256","196","225","289"],ans:0,ex:hi=>hi?"16 × 16 = 256।":"16 × 16 = 256."},
+  {cat:"Math",diff:"medium",hi:"एक त्रिभुज के अंतःकोणों का योग कितना होता है?",en:"What is the sum of a triangle's interior angles?",options:()=>["180°","90°","270°","360°"],ans:0,ex:hi=>hi?"किसी त्रिभुज के तीनों अंतःकोणों का योग 180° होता है।":"The interior angles of a triangle sum to 180 degrees."},
+  {cat:"Math",diff:"hard",hi:"यदि x + 5 = 12 हो, तो x का मान क्या है?",en:"If x + 5 = 12, what is the value of x?",options:()=>["7","5","12","17"],ans:0,ex:hi=>hi?"x = 12 − 5 = 7।":"Subtracting 5 gives x = 7."},
+  {cat:"General",diff:"hard",hi:"भारत की संसद के दो सदन कौन से हैं?",en:"What are the two houses of India's Parliament?",options:hi=>hi?["लोकसभा और राज्यसभा","सभा और परिषद","कांग्रेस और भाजपा","संघ और राज्य"]:["Lok Sabha and Rajya Sabha","Assembly and Council","Congress and BJP","Union and State"],ans:0,ex:hi=>hi?"भारत की संसद लोकसभा और राज्यसभा से मिलकर बनी है।":"India's Parliament consists of Lok Sabha and Rajya Sabha."},
+  {cat:"Geography",diff:"hard",hi:"इक्वेटर किस देश से नहीं गुजरता?",en:"The Equator does NOT pass through which country?",options:()=>["China","Brazil","Ecuador","Indonesia"],ans:0,ex:hi=>hi?"इक्वेटर चीन से नहीं गुजरता।":"The Equator does not pass through China."},
+  {cat:"Science",diff:"hard",hi:"पौधे प्रकाश संश्लेषण में कौन सी गैस लेते हैं?",en:"Which gas do plants use in photosynthesis?",options:hi=>hi?["कार्बन डाइऑक्साइड","ऑक्सीजन","नाइट्रोजन","हाइड्रोजन"]:["Carbon dioxide","Oxygen","Nitrogen","Hydrogen"],ans:0,ex:hi=>hi?"पौधे प्रकाश संश्लेषण में CO₂ लेते हैं और ऑक्सीजन छोड़ते हैं।":"Plants take in CO₂ and release oxygen during photosynthesis."},
+  {cat:"General",diff:"easy",hi:"भारत की राजधानी क्या है?",en:"What is the capital of India?",options:hi=>hi?["नई दिल्ली","मुंबई","कोलकाता","चेन्नई"]:["New Delhi","Mumbai","Kolkata","Chennai"],ans:0,ex:hi=>hi?"नई दिल्ली भारत की राजधानी है।":"New Delhi is the capital of India."}
+];
+
+const defaults={name:"Player",xp:0,coins:0,games:0,best:0,language:"hi",theme:matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light",sound:true,dailyStreak:0,lastPlay:"",photo:"",history:[]};
+let data={...defaults,...JSON.parse(localStorage.getItem("suraajGK")||"{}")};
+let lang=data.language,theme=data.theme,sound=data.sound,mode="easy",category="All",dailyGame=false;
+let score,lives,gameCoins,correct,wrong,seen,questionIndex,current,locked,questionCount=10,timer,shuffled=false,fiftyUsed;
+const cats=["All","General","History","Geography","Science","Politics","Hindi","Computer","Sports","Math"];
+
+function save(){localStorage.setItem("suraajGK",JSON.stringify(data))}
+function hi(){return lang==="hi"}
+function text(h,e){return hi()?h:e}
+function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200)}
+function beep(kind){if(!sound)return;try{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.type="sine";o.frequency.value=kind==="ok"?660:170;g.gain.setValueAtTime(.08,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.18);o.start();o.stop(c.currentTime+.18)}catch(e){}}
+function applyTheme(){document.documentElement.dataset.theme=theme;$("themeBtn").textContent=theme==="dark"?"☀️":"🌙";data.theme=theme;save()}
+function applyLang(){
+  $("langLabel").textContent=hi()?"🇮🇳 हिंदी":"🇬🇧 English";
+  $("heroTitle").textContent=hi()?"ज्ञान ही जीत की शुरुआत है":"Knowledge is the start of victory";
+  $("heroText").textContent=hi()?"Hindi और English में हर दिन नए challenge खेलें, XP और coins कमाएँ और leaderboard में अपनी रैंक बढ़ाएँ।":"Play new challenges in Hindi or English, earn XP and coins, and climb the leaderboard.";
+  $("modeTitle").textContent=text("Quiz Mode","Quiz Mode");$("challengeTitle").textContent=text("आज का चैलेंज","Today's Challenge");$("leaderTitle").textContent=text("लीडरबॉर्ड","Leaderboard");$("badgeTitle").textContent=text("उपलब्धियाँ","Achievements");$("dailyTitle").textContent=text("रोज़ के पुरस्कार","Daily Rewards");
+  $("startBtn").textContent=text("खेल शुरू करें ▶","Start Game ▶");$("challengeBtn").textContent=text("Play","Play");$("navName").textContent=data.name;
+  $("challengeText").textContent=text("10 प्रश्नों में 7 सही उत्तर दें","+7 correct answers in 10 questions");
+  $("dailyStreak").textContent=data.dailyStreak;data.language=lang;save();renderCategories();
 }
-function home(){show("home");renderChips()}
-function start(){S={score:0,lives:3,streak:0,n:0,right:0,ff:true};seen.clear();show("game");next()}
-function hud(){$("sc").textContent="स्कोर: "+S.score;$("lv").textContent="❤️".repeat(S.lives)||"💔";$("st").textContent="🔥 "+S.streak;$("ff").disabled=!S.ff}
-function next(){
-  locked=false;cur=nextQ(cat);S.n++;hud();
-  $("cat").textContent=`प्रश्न ${S.n} • ${cur[0]}`;$("q").textContent=cur[1];
-  const o=shuf([cur[2],...cur[3]]);
-  $("opts").innerHTML="";
-  o.forEach(t=>{const b=document.createElement("button");b.className="opt";b.textContent=t;b.onclick=()=>pick(b,t);$("opts").appendChild(b)});
-  let left=20;$("tb").style.width="100%";clearInterval(timer);
-  timer=setInterval(()=>{left-=.25;$("tb").style.width=(left/20*100)+"%";if(left<=0){clearInterval(timer);pick(null,null)}},250);
-  S.left=()=>left;
+function renderCategories(){
+  $("categoryChips").innerHTML=cats.map(c=>{
+    const labels={All:text("सभी","All"),General:text("सामान्य ज्ञान","General"),History:text("इतिहास","History"),Geography:text("भूगोल","Geography"),Science:text("विज्ञान","Science"),Politics:text("राजनीति","Politics"),Hindi:text("हिंदी","Hindi"),Computer:text("कंप्यूटर","Computer"),Sports:text("खेल","Sports"),Math:text("गणित","Math")};
+    return `<button class="chip ${c===category?"on":""}" onclick="category='${c}';renderCategories()">${labels[c]}</button>`;
+  }).join("");
 }
-function pick(btn,t){
-  if(locked)return;locked=true;clearInterval(timer);
-  const ok=t===cur[2];
-  [...$("opts").children].forEach(b=>{b.disabled=true;if(b.textContent===cur[2])b.classList.add("ok")});
-  if(ok){S.streak++;S.right++;S.score+=10+Math.min(S.streak,10)+Math.ceil(S.left()/4)}
-  else{if(btn)btn.classList.add("no");S.lives--;S.streak=0}
-  hud();
-  setTimeout(()=>S.lives>0?next():end(),ok?700:1400);
+function renderProfile(){
+  const level=Math.floor(data.xp/500)+1,progress=(data.xp%500)/5;
+  $("profileName").textContent=data.name;$("navName").textContent=data.name;$("levelText").textContent=`Level ${level} • ${level>5?"Champion":level>2?"Explorer":"Beginner"}`;
+  $("xpMetric").textContent=data.xp;$("coinMetric").textContent=data.coins;$("gameMetric").textContent=data.games;$("heroXp").textContent=data.xp;$("heroCoins").textContent=data.coins;$("xpBar").style.width=progress+"%";
+  $("avatar").innerHTML=data.photo?`<img src="${data.photo}" alt="Profile">`:data.name.charAt(0).toUpperCase().replace(/[<>]/g,"");
+  renderBadges();
 }
-function fifty(){
-  if(!S.ff||locked)return;S.ff=false;hud();
-  const w=[...$("opts").children].filter(b=>b.textContent!==cur[2]);
-  shuf(w).slice(0,2).forEach(b=>b.classList.add("hide"));
+function renderBadges(){
+  const badges=[{icon:"🎯",un:data.games>=1},{icon:"🔥",un:data.dailyStreak>=3},{icon:"🧠",un:data.xp>=500},{icon:"👑",un:data.best>=100},{icon:"⚡",un:data.games>=10},{icon:"🪙",un:data.coins>=100},{icon:"🏆",un:data.best>=200},{icon:"🌟",un:data.xp>=2000}];
+  $("badges").innerHTML=badges.map(b=>`<div class="badge ${b.un?"unlocked":""}" title="${b.un?"Unlocked":"Locked"}">${b.icon}</div>`).join("");
 }
-function end(){
-  clearInterval(timer);
-  let b=0;try{b=+localStorage.getItem("gkbest")||0;if(S.score>b){b=S.score;localStorage.setItem("gkbest",b)}}catch(e){}
-  $("fin").textContent=S.score+" अंक";
-  $("det").textContent=`सही उत्तर: ${S.right} • कुल प्रश्न: ${S.n-(locked?0:1)} • सर्वश्रेष्ठ: ${b}`;
-  show("over");
+function renderLeaderboard(){
+  const rows=[["Aarav",420],["Meera",350],["Vihaan",280],[data.name,Math.max(data.xp,data.best)]].sort((a,b)=>b[1]-a[1]).slice(0,5);
+  $("leaderboard").innerHTML=rows.map((r,i)=>`<div class="leader-row"><div class="rank">${i+1}</div><div class="leader-name">${r[0].replace(/[<>]/g,"")}</div><b>${r[1]} XP</b></div>`).join("");
 }
-home();
+function renderDaily(){
+  let html="";
+  for(let i=1;i<=7;i++)html+=`<span class="stat-pill" style="display:inline-block;margin:3px">${i===1?"▶":i<=3?"✓":""} D${i} · ${i*10}</span>`;
+  $("dailyRewards").innerHTML=html;
+  checkDailyReward();
+}
+function checkDailyReward(){
+  const today=new Date().toISOString().slice(0,10);
+  if(data.lastPlay!==today){/* streak applied after completing a game */}
+  $("dailyStreak").textContent=data.dailyStreak;
+}
+function showScreen(name){
+  $("homeScreen").classList.toggle("active",name==="home");$("gameScreen").classList.toggle("active",name==="game");$("resultScreen").classList.toggle("active",name==="result");
+  if(name==="home"){renderProfile();renderLeaderboard();renderDaily()}
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+function startGame(isDaily=false){
+  const pool=questions.filter(q=>(category==="All"||q.cat===category)&&q.diff===mode);
+  const fallback=questions.filter(q=>category==="All"||q.cat===category);
+  const source=(pool.length?pool:fallback).length? (pool.length?pool:fallback):questions;
+  seen=[];questionIndex=0;score=0;lives=3;gameCoins=0;correct=0;wrong=0;fiftyUsed=false;dailyGame=isDaily;questionCount=isDaily?10:10;
+  seen=shuffle(source).slice(0,Math.min(questionCount,source.length));if(seen.length<questionCount){seen=[...seen,...shuffle(questions).filter(q=>!seen.includes(q))].slice(0,questionCount)}
+  $("fiftyBtn").disabled=false;$("nextBtn").style.display="none";showScreen("game");nextQuestion();
+}
+function nextQuestion(){
+  clearInterval(timer);if(questionIndex>=seen.length||lives<=0){finishGame();return}
+  current=seen[questionIndex];locked=false;$("nextBtn").style.display="none";$("explanation").style.display="none";
+  $("score").textContent=score;$("lives").textContent=lives>0?("❤️ ".repeat(lives)):"💔";$("gameCoins").textContent=gameCoins;
+  $("questionCategory").textContent=hi()?({General:"सामान्य ज्ञान",History:"इतिहास",Geography:"भूगोल",Science:"विज्ञान",Politics:"राजनीति",Hindi:"हिंदी",Computer:"कंप्यूटर",Sports:"खेल",Math:"गणित"}[current.cat]||current.cat):current.cat;
+  $("questionCount").textContent=`${questionIndex+1} / ${questionCount}`;
+  $("questionText").textContent=hi()?current.hi:current.en;
+  let opts=current.options(hi());
+  const pairs=opts.map((v,i)=>({v,i}));const shuffledPairs=shuffle(pairs);const answerIndex=shuffledPairs.findIndex(p=>p.i===current.ans);
+  $("options").innerHTML="";
+  shuffledPairs.forEach((p,i)=>{const b=document.createElement("button");b.className="option";b.dataset.answer=i===answerIndex?"true":"false";b.innerHTML=`<span class="letter">${["A","B","C","D"][i]}</span><span>${p.v}</span>`;b.onclick=()=>pickAnswer(b,i===answerIndex);$("options").appendChild(b)});
+  let remaining=20;$("timerBar").style.width="100%";
+  timer=setInterval(()=>{remaining-=.25;$("timerBar").style.width=Math.max(0,remaining/20*100)+"%";if(remaining<=0){clearInterval(timer);timeoutQuestion()}},250);
+}
+function timeoutQuestion(){if(locked)return;locked=true;wrong++;lives--;questionIndex++;beep("bad");revealAnswer(-1);if(lives>0)setTimeout(nextQuestion,1800);else setTimeout(finishGame,1000)}
+function pickAnswer(btn,isCorrect){
+  if(locked)return;locked=true;clearInterval(timer);revealAnswer(isCorrect?Array.from($("options").children).indexOf(btn):-1,btn);
+  if(isCorrect){correct++;score+=10+Math.min(correct,5)*2;gameCoins+=2;beep("ok")}else{wrong++;lives--;beep("bad")}
+  $("score").textContent=score;$("lives").textContent=lives>0?"❤️ ".repeat(lives):"💔";$("gameCoins").textContent=gameCoins;
+  if(lives>0){questionIndex++;setTimeout(nextQuestion,1800)}else setTimeout(finishGame,1000);
+}
+function revealAnswer(correctIndex,wrongBtn){
+  [...$("options").children].forEach((b,i)=>{b.disabled=true;if(b.dataset.answer==="true")b.classList.add("correct");else if(wrongBtn&&b===wrongBtn)b.classList.add("wrong")});
+  $("explanation").style.display="block";$("explanation").textContent=(hi()?"सही जवाब: ":"Correct answer: ")+current.options(hi())[current.ans]+" — "+current.ex(hi());
+}
+function useFifty(){if(fiftyUsed||locked)return;fiftyUsed=true;$("fiftyBtn").disabled=true;const wrongs=[...$("options").children].filter(b=>b.dataset.answer==="false");shuffle(wrongs).slice(0,2).forEach(b=>b.classList.add("hidden-option"))}
+function quitGame(){clearInterval(timer);showScreen("home")}
+function finishGame(){
+  clearInterval(timer);showScreen("result");
+  const percent=questionIndex?Math.round(correct/questionIndex*100):0;
+  $("percent").textContent=percent+"%";$("resultRing").style.setProperty("--pct",percent+"%");
+  $("resultCorrect").textContent=correct;$("resultWrong").textContent=wrong;$("resultScore").textContent=score;
+  data.games++;data.xp+=score*2+correct*5;data.coins+=gameCoins;if(score>data.best)data.best=score;
+  const today=new Date().toISOString().slice(0,10);
+  if(data.lastPlay!==today){data.dailyStreak=(data.lastPlay&&isYesterday(data.lastPlay))?data.dailyStreak+1:1;data.lastPlay=today;data.coins+=10}
+  if(dailyGame&&correct>=7){data.xp+=50;data.coins+=25;toast(text("Daily challenge पूरा! +50 XP","Daily challenge complete! +50 XP"))}
+  data.history=[{date:today,score,correct,wrong,mode,category},...(data.history||[])].slice(0,20);save();renderProfile();renderLeaderboard();renderDaily();
+  $("resultTitle").textContent=lives<=0?text("खेल समाप्त!","Game Over!"):text("Challenge Complete!","Challenge Complete!");
+}
+function isYesterday(iso){const d=new Date(iso+"T12:00:00"),y=new Date();y.setDate(y.getDate()-1);return d.toISOString().slice(0,10)===y.toISOString().slice(0,10)}
+function shareResult(){const text=`SURAAJ GK GAMING ZONE: ${correct} correct, ${score} score, ${$("percent").textContent} accuracy!`;if(navigator.share)navigator.share({title:"SURAAJ GK GAMING ZONE",text}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(text).then(()=>toast("Result copied"));else toast(text)}
+function openModal(id){$(id).classList.add("open");if(id==="profileModal")$("playerNameInput").value=data.name}
+function closeModals(){document.querySelectorAll(".modal-backdrop").forEach(m=>m.classList.remove("open"))}
+function saveProfile(){const name=$("playerNameInput").value.trim();if(name)data.name=name;const file=$("photoInput").files[0];if(file){if(file.size>1500000){toast("Photo 1.5 MB से छोटी रखें");return}const r=new FileReader;r.onload=()=>{data.photo=r.result;save();renderProfile();closeModals();toast("Profile saved")};r.readAsDataURL(file)}else{save();renderProfile();closeModals();toast("Profile saved")}}
+function saveFeedback(){if(!$("feedbackText").value.trim()){toast("Please write feedback");return}const all=JSON.parse(localStorage.getItem("suraajFeedback")||"[]");all.push({message:$("feedbackText").value.trim(),date:new Date().toISOString()});localStorage.setItem("suraajFeedback",JSON.stringify(all));$("feedbackText").value="";closeModals();toast("Feedback saved")}
+function saveContact(){if(!$("contactName").value.trim()||!$("contactMessage").value.trim()){toast("Name और message जरूरी हैं");return}const all=JSON.parse(localStorage.getItem("suraajContacts")||"[]");all.push({name:$("contactName").value.trim(),message:$("contactMessage").value.trim(),date:new Date().toISOString()});localStorage.setItem("suraajContacts",JSON.stringify(all));$("contactName").value="";$("contactMessage").value="";closeModals();toast("Message saved")}
+function toggleLang(){lang=lang==="hi"?"en":"hi";applyLang()}
+
+document.querySelectorAll("#modeChips .chip").forEach(b=>b.onclick=()=>{document.querySelectorAll("#modeChips .chip").forEach(x=>x.classList.remove("on"));b.classList.add("on");mode=b.dataset.mode});
+$("themeBtn").onclick=()=>{theme=theme==="dark"?"light":"dark";applyTheme()};
+$("soundBtn").onclick=()=>{sound=!sound;data.sound=sound;save();$("soundBtn").textContent=sound?"🔊":"🔇";toast(sound?"Sound on":"Sound off")};
+document.querySelectorAll(".modal-backdrop").forEach(m=>m.onclick=e=>{if(e.target===m)closeModals()});
+applyTheme();applyLang();renderProfile();renderCategories();renderLeaderboard();renderDaily();
 </script>
 </body>
 </html>
