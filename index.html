@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>महा GK क्विज़ गेम</title>
+<style>
+:root{--bg:#f4f1ff;--card:#fff;--tx:#1d1b2e;--mu:#6b6880;--pr:#5b3df5;--ok:#1b9e5a;--no:#d7263d;--bd:#ddd8f5}
+@media(prefers-color-scheme:dark){:root{--bg:#14121f;--card:#1f1c30;--tx:#f0eeff;--mu:#9d99b8;--pr:#8b74ff;--ok:#3ddc84;--no:#ff5c72;--bd:#35314f}}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,"Noto Sans Devanagari","Mangal",sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;display:flex;justify-content:center;padding:16px}
+.w{width:100%;max-width:560px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:20px;margin-bottom:14px}
+h1{margin:0 0 6px;font-size:26px;text-align:center}
+.sub{text-align:center;color:var(--mu);margin:0 0 14px;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{padding:8px 14px;border-radius:99px;border:1px solid var(--bd);background:transparent;color:var(--tx);cursor:pointer;font-size:14px}
+.chip.on{background:var(--pr);color:#fff;border-color:var(--pr)}
+.btn{width:100%;padding:14px;border:0;border-radius:12px;background:var(--pr);color:#fff;font-size:17px;cursor:pointer}
+.btn.s{background:transparent;color:var(--tx);border:1px solid var(--bd);width:auto;padding:8px 14px;font-size:14px}
+.hud{display:flex;justify-content:space-between;font-size:15px;margin-bottom:10px;flex-wrap:wrap;gap:6px}
+.bar{height:8px;background:var(--bd);border-radius:9px;overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;background:var(--pr);width:100%;transition:width .25s linear}
+.cat{font-size:12px;color:var(--pr);margin-bottom:6px}
+.q{font-size:20px;line-height:1.5;margin-bottom:14px}
+.opt{display:block;width:100%;text-align:left;padding:13px 14px;margin-bottom:9px;border-radius:12px;border:1px solid var(--bd);background:transparent;color:var(--tx);font-size:16px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--pr)}
+.opt.ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+.opt.no{background:var(--no);color:#fff;border-color:var(--no)}
+.opt.hide{visibility:hidden}
+.row{display:flex;gap:8px;justify-content:space-between;align-items:center}
+.big{font-size:44px;text-align:center;margin:6px 0}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="w">
+ <div id="home" class="card">
+  <h1>🧠 महा GK क्विज़</h1>
+  <p class="sub">असीमित प्रश्न • सभी विषय • हिंदी में</p>
+  <div>विषय चुनें:</div>
+  <div class="chips" id="chips"></div>
+  <p class="sub" id="best"></p>
+  <button class="btn" onclick="start()">खेल शुरू करें ▶</button>
+  <p class="sub" style="margin-top:12px">3 जीवन ❤️ • हर प्रश्न 20 सेकंड • 50:50 लाइफलाइन 1 बार</p>
+ </div>
+
+ <div id="game" class="hidden">
+  <div class="card">
+   <div class="hud"><span id="sc">स्कोर: 0</span><span id="lv">❤️❤️❤️</span><span id="st">🔥 0</span></div>
+   <div class="bar"><i id="tb"></i></div>
+   <div class="cat" id="cat"></div>
+   <div class="q" id="q"></div>
+   <div id="opts"></div>
+   <div class="row"><button class="btn s" id="ff" onclick="fifty()">✂️ 50:50</button><button class="btn s" onclick="end()">खेल खत्म</button></div>
+  </div>
+ </div>
+
+ <div id="over" class="card hidden">
+  <h1>खेल समाप्त!</h1>
+  <div class="big" id="fin">0</div>
+  <p class="sub" id="det"></p>
+  <button class="btn" onclick="start()">फिर से खेलें 🔁</button>
+  <button class="btn s" style="margin-top:10px;width:100%" onclick="home()">मुख्य पृष्ठ</button>
+ </div>
+</div>
+
+<script>
+// ---------- डेटा ----------
+const CATS=["सामान्य ज्ञान","इतिहास","भूगोल","विज्ञान","राजनीति","हिंदी","कंप्यूटर","खेल","गणित","राजधानियाँ"];
+// [विषय, प्रश्न, सही उत्तर, [गलत उत्तर x3]]
+const BANK=[
+["सामान्य ज्ञान","भारत का राष्ट्रीय पशु कौन सा है?","बाघ",["शेर","हाथी","तेंदुआ"]],
+["सामान्य ज्ञान","भारत का राष्ट्रीय पक्षी कौन सा है?","मोर",["तोता","हंस","कबूतर"]],
+["सामान्य ज्ञान","ताजमहल किस शहर में स्थित है?","आगरा",["दिल्ली","जयपुर","लखनऊ"]],
+["सामान्य ज्ञान","भारत की मुद्रा का नाम क्या है?","रुपया",["डॉलर","टका","दीनार"]],
+["सामान्य ज्ञान","भारत का राष्ट्रीय फूल कौन सा है?","कमल",["गुलाब","गेंदा","चमेली"]],
+["इतिहास","भारत को आज़ादी किस वर्ष मिली?","1947",["1942","1950","1935"]],
+["इतिहास","पानीपत की पहली लड़ाई कब हुई?","1526",["1556","1761","1192"]],
+["इतिहास","भारत के प्रथम प्रधानमंत्री कौन थे?","जवाहरलाल नेहरू",["सरदार पटेल","महात्मा गांधी","राजेंद्र प्रसाद"]],
+["इतिहास","मुगल वंश की स्थापना किसने की?","बाबर",["अकबर","हुमायूँ","शेरशाह सूरी"]],
+["इतिहास","'भारत छोड़ो आंदोलन' कब शुरू हुआ?","1942",["1930","1920","1947"]],
+["इतिहास","किस युद्ध के बाद अशोक ने बौद्ध धर्म अपनाया?","कलिंग युद्ध",["पानीपत युद्ध","हल्दीघाटी युद्ध","तराइन युद्ध"]],
+["भूगोल","विश्व का सबसे बड़ा महासागर कौन सा है?","प्रशांत महासागर",["अटलांटिक महासागर","हिंद महासागर","आर्कटिक महासागर"]],
+["भूगोल","विश्व की सबसे ऊँची पर्वत चोटी कौन सी है?","माउंट एवरेस्ट",["K2","कंचनजंगा","नंदा देवी"]],
+["भूगोल","क्षेत्रफल में भारत का सबसे बड़ा राज्य कौन सा है?","राजस्थान",["मध्य प्रदेश","महाराष्ट्र","उत्तर प्रदेश"]],
+["भूगोल","थार मरुस्थल मुख्यतः किस राज्य में है?","राजस्थान",["गुजरात","पंजाब","हरियाणा"]],
+["भूगोल","सबसे छोटा महाद्वीप कौन सा है?","ऑस्ट्रेलिया",["यूरोप","अंटार्कटिका","एशिया"]],
+["भूगोल","गंगा नदी अंत में कहाँ गिरती है?","बंगाल की खाड़ी",["अरब सागर","हिंद महासागर","लाल सागर"]],
+["विज्ञान","पानी का रासायनिक सूत्र क्या है?","H₂O",["CO₂","O₂","NaCl"]],
+["विज्ञान","वयस्क मानव शरीर में कुल कितनी हड्डियाँ होती हैं?","206",["186","306","256"]],
+["विज्ञान","पौधे प्रकाश संश्लेषण में कौन सी गैस लेते हैं?","कार्बन डाइऑक्साइड",["ऑक्सीजन","नाइट्रोजन","हाइड्रोजन"]],
+["विज्ञान","विटामिन C की कमी से कौन सा रोग होता है?","स्कर्वी",["रिकेट्स","रतौंधी","बेरीबेरी"]],
+["विज्ञान","बल का SI मात्रक क्या है?","न्यूटन",["जूल","वाट","पास्कल"]],
+["विज्ञान","सूर्य के सबसे निकट का ग्रह कौन सा है?","बुध",["शुक्र","पृथ्वी","मंगल"]],
+["विज्ञान","सौरमंडल का सबसे बड़ा ग्रह कौन सा है?","बृहस्पति",["शनि","अरुण","नेपच्यून"]],
+["राजनीति","भारत का संविधान कब लागू हुआ?","26 जनवरी 1950",["15 अगस्त 1947","26 नवंबर 1949","2 अक्टूबर 1950"]],
+["राजनीति","संविधान की प्रारूप समिति के अध्यक्ष कौन थे?","डॉ. बी. आर. अंबेडकर",["जवाहरलाल नेहरू","सरदार पटेल","डॉ. राजेंद्र प्रसाद"]],
+["राजनीति","भारत के राष्ट्रपति का कार्यकाल कितने वर्ष का होता है?","5 वर्ष",["4 वर्ष","6 वर्ष","7 वर्ष"]],
+["राजनीति","भारतीय संविधान में कितने मूल अधिकार हैं?","6",["5","7","8"]],
+["हिंदी","'सूर्य' का पर्यायवाची शब्द कौन सा है?","दिनकर",["निशा","सागर","चंद्र"]],
+["हिंदी","'अंधकार' का विलोम शब्द क्या है?","प्रकाश",["रात","तम","छाया"]],
+["हिंदी","'कमल' का पर्यायवाची कौन सा है?","पंकज",["मयूर","तरु","नीर"]],
+["हिंदी","हिंदी भाषा की लिपि कौन सी है?","देवनागरी",["रोमन","गुरुमुखी","ब्राह्मी"]],
+["हिंदी","हिंदी दिवस कब मनाया जाता है?","14 सितंबर",["14 अगस्त","10 जनवरी","26 जनवरी"]],
+["कंप्यूटर","CPU का पूरा नाम क्या है?","सेंट्रल प्रोसेसिंग यूनिट",["सेंट्रल प्रिंटिंग यूनिट","कंप्यूटर पर्सनल यूनिट","सेंट्रल प्रोग्राम यूनिट"]],
+["कंप्यूटर","1 बाइट में कितने बिट होते हैं?","8",["4","16","10"]],
+["कंप्यूटर","WWW का पूरा नाम क्या है?","वर्ल्ड वाइड वेब",["वर्ल्ड वाइड वर्क","वेब वाइड वर्ल्ड","वर्ल्ड वेब वायर"]],
+["कंप्यूटर","RAM किस प्रकार की मेमोरी है?","अस्थायी मेमोरी",["स्थायी मेमोरी","केवल पढ़ने योग्य","बाहरी मेमोरी"]],
+["खेल","क्रिकेट टीम में मैदान पर कितने खिलाड़ी खेलते हैं?","11",["9","10","12"]],
+["खेल","ओलंपिक खेल कितने वर्षों में होते हैं?","4 वर्ष",["2 वर्ष","3 वर्ष","5 वर्ष"]],
+["खेल","शतरंज की बिसात में कुल कितने खाने होते हैं?","64",["32","81","100"]],
+["खेल","'क्रिकेट का भगवान' किसे कहा जाता है?","सचिन तेंदुलकर",["विराट कोहली","एम. एस. धोनी","कपिल देव"]]
+];
+const CAP=[["भारत","नई दिल्ली"],["जापान","टोक्यो"],["फ्रांस","पेरिस"],["जर्मनी","बर्लिन"],["इटली","रोम"],["चीन","बीजिंग"],["रूस","मॉस्को"],["ब्रिटेन","लंदन"],["अमेरिका","वॉशिंगटन डी.सी."],["कनाडा","ओटावा"],["ऑस्ट्रेलिया","कैनबरा"],["नेपाल","काठमांडू"],["पाकिस्तान","इस्लामाबाद"],["बांग्लादेश","ढाका"],["श्रीलंका","कोलंबो"],["मिस्र","काहिरा"],["ब्राज़ील","ब्रासीलिया"],["स्पेन","मैड्रिड"],["तुर्की","अंकारा"],["दक्षिण कोरिया","सियोल"],["थाईलैंड","बैंकॉक"],["अफ़ग़ानिस्तान","काबुल"],["भूटान","थिम्पू"],["म्यांमार","नेपीडॉ"]];
+const ST=[["झारखंड","रांची"],["बिहार","पटना"],["उत्तर प्रदेश","लखनऊ"],["राजस्थान","जयपुर"],["महाराष्ट्र","मुंबई"],["गुजरात","गांधीनगर"],["पंजाब","चंडीगढ़"],["पश्चिम बंगाल","कोलकाता"],["ओडिशा","भुवनेश्वर"],["मध्य प्रदेश","भोपाल"],["छत्तीसगढ़","रायपुर"],["तमिलनाडु","चेन्नई"],["कर्नाटक","बेंगलुरु"],["केरल","तिरुवनंतपुरम"],["असम","दिसपुर"],["उत्तराखंड","देहरादून"],["हरियाणा","चंडीगढ़"],["तेलंगाना","हैदराबाद"],["आंध्र प्रदेश","अमरावती"],["हिमाचल प्रदेश","शिमला"]];
+const EL=[["हाइड्रोजन","H"],["ऑक्सीजन","O"],["सोना","Au"],["चाँदी","Ag"],["लोहा","Fe"],["सोडियम","Na"],["पोटैशियम","K"],["कार्बन","C"],["नाइट्रोजन","N"],["कैल्शियम","Ca"],["हीलियम","He"],["तांबा","Cu"]];
+
+// ---------- सहायक ----------
+const R=n=>Math.floor(Math.random()*n), ri=(a,b)=>a+R(b-a+1);
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=R(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+function pairQ(cat,arr,fmt,rev){
+  const p=arr[R(arr.length)],i=rev?1:0,o=rev?0:1;
+  const w=shuf(arr.filter(x=>x[o]!==p[o])).slice(0,3).map(x=>x[o]);
+  return [cat,fmt(p[i]),p[o],w];
+}
+function numQ(q,a){
+  const s=new Set();let t=0;
+  while(s.size<3&&t++<50){const d=ri(1,10)*(R(2)?1:-1)*(Math.abs(a)>50?ri(1,3):1);const v=a+d;if(v!==a&&v>=0)s.add(v)}
+  let x=1;while(s.size<3)s.add(a+x++);
+  return ["गणित",q,String(a),[...s].map(String)];
+}
+const GEN=[
+ ()=>{const a=ri(10,99),b=ri(10,99);return numQ(`${a} + ${b} = ?`,a+b)},
+ ()=>{const a=ri(50,150),b=ri(10,49);return numQ(`${a} − ${b} = ?`,a-b)},
+ ()=>{const a=ri(2,19),b=ri(2,19);return numQ(`${a} × ${b} = ?`,a*b)},
+ ()=>{const b=ri(2,15),c=ri(2,15);return numQ(`${b*c} ÷ ${b} = ?`,c)},
+ ()=>{const p=[10,20,25,50][R(4)],n=ri(2,20)*20;return numQ(`${n} का ${p}% कितना होता है?`,n*p/100)},
+ ()=>{const a=ri(2,30);return numQ(`${a} का वर्ग कितना है?`,a*a)},
+ ()=>{const a=ri(2,12);return numQ(`${a*a*a} का घनमूल क्या है?`,a)},
+ ()=>{const s=ri(2,9),d=ri(2,9),n=s+d*4;return numQ(`श्रेणी: ${s}, ${s+d}, ${s+2*d}, ${s+3*d}, ? — अगली संख्या क्या होगी?`,n)},
+ ()=>pairQ("राजधानियाँ",CAP,x=>`${x} की राजधानी क्या है?`),
+ ()=>pairQ("राजधानियाँ",CAP,x=>`${x} किस देश की राजधानी है?`,1),
+ ()=>pairQ("राजधानियाँ",ST,x=>`${x} राज्य की राजधानी क्या है?`),
+ ()=>pairQ("विज्ञान",EL,x=>`${x} का रासायनिक प्रतीक क्या है?`)
+];
+const staticQ=c=>{const l=c==="सभी"?BANK:BANK.filter(x=>x[0]===c);return l[R(l.length)]};
+const seen=new Set();
+function nextQ(c){
+  for(let t=0;t<40;t++){
+    let q;
+    if(c==="सभी") q=R(3)?GEN[R(GEN.length)]():staticQ(c);
+    else if(c==="गणित") q=GEN[R(8)]();
+    else if(c==="राजधानियाँ") q=GEN[8+R(3)]();
+    else if(c==="विज्ञान"&&R(5)===0) q=GEN[11]();
+    else q=staticQ(c);
+    if(!q)continue;
+    if(!seen.has(q[1])){seen.add(q[1]);return q}
+  }
+  seen.clear();return nextQ(c);
+}
+
+// ---------- खेल ----------
+let cat="सभी",S,timer,cur,locked;
+const $=id=>document.getElementById(id);
+const show=id=>["home","game","over"].forEach(x=>$(x).classList.toggle("hidden",x!==id));
+function renderChips(){
+  $("chips").innerHTML=["सभी",...CATS].map(c=>`<button class="chip ${c===cat?'on':''}" onclick="cat='${c}';renderChips()">${c}</button>`).join("");
+  let b=0;try{b=+localStorage.getItem("gkbest")||0}catch(e){}
+  $("best")&&($("best").textContent=b?`🏆 सर्वश्रेष्ठ स्कोर: ${b}`:"");
+}
+function home(){show("home");renderChips()}
+function start(){S={score:0,lives:3,streak:0,n:0,right:0,ff:true};seen.clear();show("game");next()}
+function hud(){$("sc").textContent="स्कोर: "+S.score;$("lv").textContent="❤️".repeat(S.lives)||"💔";$("st").textContent="🔥 "+S.streak;$("ff").disabled=!S.ff}
+function next(){
+  locked=false;cur=nextQ(cat);S.n++;hud();
+  $("cat").textContent=`प्रश्न ${S.n} • ${cur[0]}`;$("q").textContent=cur[1];
+  const o=shuf([cur[2],...cur[3]]);
+  $("opts").innerHTML="";
+  o.forEach(t=>{const b=document.createElement("button");b.className="opt";b.textContent=t;b.onclick=()=>pick(b,t);$("opts").appendChild(b)});
+  let left=20;$("tb").style.width="100%";clearInterval(timer);
+  timer=setInterval(()=>{left-=.25;$("tb").style.width=(left/20*100)+"%";if(left<=0){clearInterval(timer);pick(null,null)}},250);
+  S.left=()=>left;
+}
+function pick(btn,t){
+  if(locked)return;locked=true;clearInterval(timer);
+  const ok=t===cur[2];
+  [...$("opts").children].forEach(b=>{b.disabled=true;if(b.textContent===cur[2])b.classList.add("ok")});
+  if(ok){S.streak++;S.right++;S.score+=10+Math.min(S.streak,10)+Math.ceil(S.left()/4)}
+  else{if(btn)btn.classList.add("no");S.lives--;S.streak=0}
+  hud();
+  setTimeout(()=>S.lives>0?next():end(),ok?700:1400);
+}
+function fifty(){
+  if(!S.ff||locked)return;S.ff=false;hud();
+  const w=[...$("opts").children].filter(b=>b.textContent!==cur[2]);
+  shuf(w).slice(0,2).forEach(b=>b.classList.add("hide"));
+}
+function end(){
+  clearInterval(timer);
+  let b=0;try{b=+localStorage.getItem("gkbest")||0;if(S.score>b){b=S.score;localStorage.setItem("gkbest",b)}}catch(e){}
+  $("fin").textContent=S.score+" अंक";
+  $("det").textContent=`सही उत्तर: ${S.right} • कुल प्रश्न: ${S.n-(locked?0:1)} • सर्वश्रेष्ठ: ${b}`;
+  show("over");
+}
+home();
+</script>
+</body>
+</html>
